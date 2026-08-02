@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>檔案 01 ⌗ 上吊人</title>
+
+<style>
+  :root {
+    --paper:    #d5d5d3;
+    --paper-in: #c9c9c7;
+    --ink:      #17181a;
+    --ink-2:    #5d5f61;
+    --ink-3:    #85878a;
+    --rule:     #a5a5a3;
+
+    --dev-face: #cbcbc9;
+    --dev-in:   #b7b7b5;
+    --dev-line: #1c1d1f;
+    --key:      #dedede;
+    --key-down: #9a9a98;
+    --key-off:  #adadab;
+
+    --scr:      #c6c7c3;
+    --scr-ink:  #1a1b1c;
+    --scr-dim:  #6a6c6b;
+
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", "Songti TC", "SimSun", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --mono: "Courier New", Courier, ui-monospace, monospace;
+  }
+
+  /* A printed grey page reads the same in either theme — the only concession
+     dark mode gets is a half-stop of paper brightness. */
+  @media (prefers-color-scheme: dark) { :root { --paper: #c8c8c6; --paper-in: #bdbdbb; } }
+  :root[data-theme="dark"]  { --paper: #c8c8c6; --paper-in: #bdbdbb; }
+  :root[data-theme="light"] { --paper: #d5d5d3; --paper-in: #c9c9c7; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px 72px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+
+  .doc {
+    position: relative;
+    max-width: 940px;
+    margin: 0 auto;
+  }
+
+  /* ---------- masthead ---------- */
+  .glyphs {
+    font-family: var(--sans);
+    font-size: 15px;
+    letter-spacing: .5em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5.4vw, 46px);
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.14;
+    text-wrap: balance;
+    max-width: 15ch;
+  }
+  h1 sup { font-size: .42em; vertical-align: super; letter-spacing: 0; }
+
+  .dek {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 26px 0;
+  }
+  .rule.short {
+    width: 180px;
+    margin: 30px auto;
+  }
+
+  /* ---------- two-column document ---------- */
+  .cols {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+  }
+
+  .margin { font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+  .label {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .margin p { margin: 0 0 14px; }
+  .margin ul { margin: 0 0 14px; padding: 0; list-style: none; }
+  .margin li {
+    padding: 2px 0;
+    border-bottom: 1px solid rgba(0,0,0,.09);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .margin li b { font-weight: 400; color: var(--ink); }
+
+  .lede {
+    margin: 0 0 24px;
+    font-size: 14.5px;
+    line-height: 1.62;
+    max-width: 58ch;
+  }
+  .lede sup { font-size: .68em; }
+
+  figure { margin: 0; }
+  figcaption {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+
+  .footnotes {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+  .footnotes p { margin: 0 0 3px; }
+  .footnotes .k {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 0 3px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  .vertical {
+    position: absolute;
+    left: -34px; top: 120px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: var(--ink-3);
+  }
+
+  /* ---------- the device, drawn flat ---------- */
+  .plate {
+    width: min(384px, 100%);
+    padding: 11px;
+    border: 1px solid var(--dev-line);
+    border-radius: 20px;
+    background: var(--dev-face);
+  }
+  .inner {
+    padding: 11px 10px 12px;
+    border: 1px solid var(--dev-line);
+    border-radius: 13px;
+    background: var(--dev-in);
+  }
+
+  .earpiece {
+    width: 84px; height: 5px;
+    margin: 0 auto 9px;
+    border: 1px solid var(--dev-line);
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--dev-line) 0 1px, transparent 1px 3px);
+  }
+
+  .brandbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-family: var(--sans);
+    font-size: 8.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* ---------- unlit screen ---------- */
+  .lcd {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 9px;
+    min-height: 214px;
+    border: 1px solid var(--dev-line);
+    background: var(--scr);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--scr-ink);
+  }
+  .lcd.flash { animation: flip .22s steps(2) 2; }
+  @keyframes flip {
+    0%, 49%   { background: var(--scr-ink); color: var(--scr); }
+    50%, 100% { background: var(--scr); color: var(--scr-ink); }
+  }
+
+  .statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: .12em;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0,0,0,.28);
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+  .bars i { width: 2px; display: block; background: var(--scr-ink); }
+  .bars i:nth-child(1) { height: 3px; }
+  .bars i:nth-child(2) { height: 5px; }
+  .bars i:nth-child(3) { height: 7px; }
+  .bars i:nth-child(4) { height: 9px; background: var(--scr-dim); }
+  .batt {
+    position: relative;
+    display: inline-block;
+    width: 15px; height: 8px;
+    border: 1px solid var(--scr-ink);
+    background: linear-gradient(90deg, var(--scr-ink) 70%, transparent 70%);
+  }
+  .batt::after {
+    content: ""; position: absolute; right: -3px; top: 2px;
+    width: 2px; height: 4px; background: var(--scr-ink);
+  }
+
+  .stage { display: flex; gap: 10px; align-items: flex-start; }
+  .gallows {
+    width: 84px; height: 84px;
+    flex: none;
+    fill: none;
+    stroke: var(--scr-ink);
+    stroke-width: 2;
+    stroke-linecap: square;
+  }
+  .gallows .part, .gallows .eyes { visibility: hidden; }
+  .gallows .eyes { stroke-width: 1.4; }
+
+  .readout { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cat { font-size: 9.5px; letter-spacing: .14em; color: var(--scr-dim); }
+  .lives { font-size: 10px; letter-spacing: .18em; font-variant-numeric: tabular-nums; }
+  .missed {
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--scr-dim);
+    word-break: break-all;
+    min-height: 26px;
+  }
+
+  .word {
+    font-size: 18px;
+    letter-spacing: .24em;
+    text-align: center;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  .word .hit { animation: settle .26s ease-out; }
+  @keyframes settle { from { opacity: .2; } }
+
+  .msgline { font-size: 10px; letter-spacing: .06em; min-height: 15px; text-align: center; }
+  .msgline.caret-on::after {
+    content: "\258C";
+    display: inline-block;
+    width: 1ch;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .softbar {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    font-size: 10px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(0,0,0,.28);
+  }
+  .softbar span:last-child { text-align: right; }
+
+  /* ---------- controls ---------- */
+  .navband {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto 1fr 1fr;
+    align-items: center;
+    gap: 5px;
+    margin: 11px 1px 10px;
+  }
+
+  button {
+    font-family: var(--sans);
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--key);
+    border: 1px solid var(--dev-line);
+    transition: background .08s, transform .06s;
+  }
+  button:active, button.down {
+    background: var(--key-down);
+    transform: translateY(1px) rotate(var(--rot, 0deg));
+  }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .nav {
+    height: 27px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    letter-spacing: .06em;
+  }
+  .trackpad {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: .1em;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,.14) 0 1px, transparent 1px 4px),
+      var(--key);
+  }
+
+  /* ---------- fretted qwerty ---------- */
+  .keyboard { display: flex; flex-direction: column; }
+  .fret {
+    height: 1px;
+    margin: 3px 5px;
+    background: var(--dev-line);
+    opacity: .55;
+  }
+  .krow {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 3px;
+    padding: 1px;
+  }
+  .key {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 28px;
+    border-radius: 3px 3px 6px 6px;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    transform: rotate(var(--rot, 0deg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .key.wide { flex: 2 1 0; font-size: 10px; letter-spacing: .08em; }
+
+  /* spent = ruled out; found = set solid, per fig. 1 */
+  .key.spent { background: var(--key-off); color: var(--ink-3); }
+  .key.gotit { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  @media (max-width: 720px) {
+    .cols { grid-template-columns: 1fr; gap: 26px; }
+    .vertical { display: none; }
+    .margin { order: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<article class="doc">
+  <div class="vertical">條目持續增補中。</div>
+
+  <header>
+    <div class="glyphs" aria-hidden="true">⌗ ⑇ ☖ ⋔ ⌁</div>
+    <h1>上吊人，或六次機會的字母學<sup>1</sup></h1>
+    <p class="dek">一份關於猜字裝置的操作記錄，附器材圖版一幀。</p>
+  </header>
+
+  <hr class="rule">
+
+  <div class="cols">
+    <aside class="margin">
+      <p class="label">記錄</p>
+      <p>KAII 研究室<br>檔案編號 01<br>2026 年 7 月</p>
+
+      <p class="label">收錄詞條分類</p>
+      <ul id="dir"></ul>
+
+      <p class="label">器材</p>
+      <p>K-9000 全鍵盤終端機。三排字母鍵，排間以橫格分隔，鍵面自中線向外微幅偏轉。</p>
+    </aside>
+
+    <main>
+      <p class="lede">
+        裝置由詞庫隨機取出一個詞，僅公開其分類。操作者逐一按下字母鍵；命中的字母就位，
+        落空的字母記入左欄，並在圖版上補完一筆。第六筆完成時，繩結亦告完成。<sup>2</sup>
+      </p>
+
+      <figure>
+        <div class="plate">
+          <div class="inner">
+            <div class="earpiece"></div>
+
+            <div class="brandbar">
+              <span>KAII</span>
+              <span>K-9000</span>
+            </div>
+
+            <div class="lcd" id="lcd">
+              <div class="statusbar">
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span id="title">上吊人</span>
+                <span class="batt" aria-hidden="true"></span>
+              </div>
+
+              <div class="stage">
+                <svg class="gallows" id="gallows" viewBox="0 0 88 88" aria-hidden="true">
+                  <path d="M6 82 H44 M16 82 V8 M16 8 H56 M16 22 L30 8 M56 8 V20" />
+                  <circle class="part" data-p="1" cx="56" cy="28" r="8" />
+                  <path class="part" data-p="2" d="M56 36 V58" />
+                  <path class="part" data-p="3" d="M56 42 L44 52" />
+                  <path class="part" data-p="4" d="M56 42 L68 52" />
+                  <path class="part" data-p="5" d="M56 58 L46 74" />
+                  <path class="part" data-p="6" d="M56 58 L66 74" />
+                  <path class="eyes" data-p="6" d="M52 25 l3 3 M55 25 l-3 3 M58 25 l3 3 M61 25 l-3 3" />
+                </svg>
+                <div class="readout">
+                  <div class="cat" id="cat">分類 —</div>
+                  <div class="lives" id="lives"></div>
+                  <div class="missed" id="missed"></div>
+                </div>
+              </div>
+
+              <div class="word" id="word" role="status" aria-live="polite"></div>
+              <div class="msgline" id="msg"></div>
+
+              <div class="softbar">
+                <span id="soft-l">提示</span>
+                <span id="soft-c">選字</span>
+                <span id="soft-r">新局</span>
+              </div>
+            </div>
+
+            <div class="navband">
+              <button class="nav" id="btn-hint" type="button">提示</button>
+              <button class="nav" id="btn-sound" type="button">聲音</button>
+              <button class="trackpad" id="btn-ok" type="button">OK</button>
+              <button class="nav" id="btn-back" type="button">說明</button>
+              <button class="nav" id="btn-new" type="button">新局</button>
+            </div>
+
+            <div class="keyboard" id="keyboard"></div>
+          </div>
+        </div>
+
+        <figcaption>
+          圖 1. K-9000 全鍵盤終端機。命中的字母鍵翻為實心，落空者轉為淺灰並停用。
+        </figcaption>
+      </figure>
+
+      <hr class="rule short">
+
+      <div class="footnotes">
+        <p>1　可直接使用實體鍵盤輸入；<span class="k">Enter</span> 開新局，<span class="k">?</span> 取提示。</p>
+        <p>2　每局提示以一次為限，取用後不再供應。</p>
+      </div>
+    </main>
+  </div>
+</article>
+
+<script>
+(function () {
+  "use strict";
+
+  var WORDS = [
+    { w: "GALAXY",    c: "外太空" },
+    { w: "COMET",     c: "外太空" },
+    { w: "ECLIPSE",   c: "外太空" },
+    { w: "SATELLITE", c: "外太空" },
+    { w: "PIXEL",     c: "科技" },
+    { w: "MODEM",     c: "科技" },
+    { w: "FIREWALL",  c: "科技" },
+    { w: "RINGTONE",  c: "科技" },
+    { w: "CASSETTE",  c: "千禧物件" },
+    { w: "POLAROID",  c: "千禧物件" },
+    { w: "WALKMAN",   c: "千禧物件" },
+    { w: "PAGER",     c: "千禧物件" },
+    { w: "GLITTER",   c: "千禧物件" },
+    { w: "HOLOGRAM",  c: "千禧物件" },
+    { w: "MONSOON",   c: "天氣" },
+    { w: "BLIZZARD",  c: "天氣" },
+    { w: "THUNDER",   c: "天氣" },
+    { w: "TYPHOON",   c: "天氣" },
+    { w: "PENGUIN",   c: "動物" },
+    { w: "OCTOPUS",   c: "動物" },
+    { w: "JELLYFISH", c: "動物" },
+    { w: "FIREFLY",   c: "動物" },
+    { w: "LANTERN",   c: "日常" },
+    { w: "NOODLE",    c: "日常" },
+    { w: "MIRROR",    c: "日常" },
+    { w: "UMBRELLA",  c: "日常" },
+    { w: "CANVAS",    c: "藝術" },
+    { w: "SHADOW",    c: "藝術" },
+    { w: "MOSAIC",    c: "藝術" },
+    { w: "GRADIENT",  c: "藝術" }
+  ];
+
+  var ROWS = [
+    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+    ["Z", "X", "C", "V", "B", "N", "M"]
+  ];
+
+  var MAX_MISS = 6;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var lcd = $("lcd"), elWord = $("word"), elMsg = $("msg"), elCat = $("cat"),
+      elLives = $("lives"), elMissed = $("missed"), elTitle = $("title"),
+      softL = $("soft-l"), softC = $("soft-c"), softR = $("soft-r");
+  var parts = $("gallows").querySelectorAll(".part, .eyes");
+
+  var state = null;
+  var muted = true;
+  var booting = true;
+  var lastHit = "";
+  var keyEls = {};
+
+  /* ---------- margin directory ---------- */
+  (function () {
+    var counts = {};
+    WORDS.forEach(function (x) { counts[x.c] = (counts[x.c] || 0) + 1; });
+    var ul = $("dir");
+    Object.keys(counts).forEach(function (c) {
+      var li = document.createElement("li");
+      var name = document.createElement("span");
+      name.textContent = c;
+      var n = document.createElement("b");
+      n.textContent = counts[c];
+      li.appendChild(name);
+      li.appendChild(n);
+      ul.appendChild(li);
+    });
+  })();
+
+  /* ---------- keyboard ---------- */
+  var kb = $("keyboard");
+
+  function makeKey(label, cls, onPress) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "key" + (cls ? " " + cls : "");
+    b.textContent = label;
+    b.addEventListener("click", onPress);
+    return b;
+  }
+
+  ROWS.forEach(function (row, ri) {
+    if (ri > 0) {
+      var fret = document.createElement("div");
+      fret.className = "fret";
+      kb.appendChild(fret);
+    }
+    var r = document.createElement("div");
+    r.className = "krow";
+    row.forEach(function (ch, i) {
+      var b = makeKey(ch, "", function () { press(ch); });
+      var rot = (i - (row.length - 1) / 2) * 1.5;
+      b.style.setProperty("--rot", rot.toFixed(2) + "deg");
+      keyEls[ch] = b;
+      r.appendChild(b);
+    });
+    kb.appendChild(r);
+  });
+
+  var fretLast = document.createElement("div");
+  fretLast.className = "fret";
+  kb.appendChild(fretLast);
+
+  var lastRow = document.createElement("div");
+  lastRow.className = "krow";
+  lastRow.appendChild(makeKey("提示", "wide", function () { useHint(); }));
+  lastRow.appendChild(makeKey("SPACE", "wide", function () { say("空白鍵在本局無作用"); beep(300, .05); }));
+  lastRow.appendChild(makeKey("新局", "wide", function () { newGame(); }));
+  kb.appendChild(lastRow);
+
+  /* ---------- sound (off by default) ---------- */
+  var actx = null;
+  function beep(f, dur, type) {
+    if (muted) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "square";
+      o.frequency.value = f;
+      g.gain.value = 0.04;
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + dur);
+    } catch (e) { /* audio unavailable */ }
+  }
+
+  /* ---------- render ---------- */
+  function draw(miss) {
+    for (var i = 0; i < parts.length; i++) {
+      var el = parts[i];
+      var need = Number(el.getAttribute("data-p"));
+      var on = el.classList.contains("eyes") ? miss >= MAX_MISS : miss >= need;
+      el.style.visibility = on ? "visible" : "hidden";
+    }
+  }
+
+  function paintWord() {
+    elWord.textContent = "";
+    state.word.split("").forEach(function (ch, i) {
+      if (i) elWord.appendChild(document.createTextNode(" "));
+      var s = document.createElement("span");
+      s.textContent = state.found[ch] ? ch : "_";
+      if (ch === lastHit && state.found[ch]) s.className = "hit";
+      elWord.appendChild(s);
+    });
+  }
+
+  function render() {
+    if (booting || !state) return;
+    paintWord();
+    elCat.textContent = "分類 " + state.cat;
+    elLives.textContent = "命 " + "█".repeat(MAX_MISS - state.miss) + "·".repeat(state.miss);
+    elMissed.textContent = state.missed.length ? "✕ " + state.missed.join(" ") : "";
+    draw(state.miss);
+
+    Object.keys(keyEls).forEach(function (ch) {
+      var el = keyEls[ch];
+      el.classList.toggle("gotit", !!state.found[ch]);
+      el.classList.toggle("spent", !!state.used[ch] && !state.found[ch]);
+    });
+  }
+
+  function say(text, caret) {
+    elMsg.textContent = text;
+    elMsg.classList.toggle("caret-on", !!caret);
+  }
+
+  function softLabels(l, c, r) {
+    softL.textContent = l; softC.textContent = c; softR.textContent = r;
+  }
+
+  /* ---------- game ---------- */
+  function newGame() {
+    var pick = WORDS[Math.floor(Math.random() * WORDS.length)];
+    state = {
+      word: pick.w, cat: pick.c,
+      found: {}, used: {}, missed: [],
+      miss: 0, over: false, hintLeft: 1
+    };
+    lastHit = "";
+    booting = false;
+    elTitle.textContent = "上吊人";
+    softLabels("提示", "選字", "新局");
+    render();
+    say("開始　按字母鍵", true);
+    beep(660, .06);
+  }
+
+  function press(ch) {
+    var el = keyEls[ch];
+    if (el) {
+      el.classList.add("down");
+      setTimeout(function () { el.classList.remove("down"); }, 90);
+    }
+    if (booting) return;
+    if (!state || state.over) { newGame(); return; }
+    guess(ch);
+  }
+
+  function guess(ch) {
+    if (state.used[ch]) {
+      say("字母 " + ch + " 已經用過");
+      beep(190, .11, "sawtooth");
+      return;
+    }
+    state.used[ch] = true;
+
+    if (state.word.indexOf(ch) >= 0) {
+      state.found[ch] = true;
+      lastHit = ch;
+      var n = state.word.split("").filter(function (x) { return x === ch; }).length;
+      say("命中 " + ch + " ×" + n);
+      beep(880, .07);
+      render();
+      if (state.word.split("").every(function (x) { return state.found[x]; })) win();
+    } else {
+      state.miss++;
+      state.missed.push(ch);
+      say("沒有 " + ch + "　剩 " + (MAX_MISS - state.miss) + " 次");
+      beep(170, .15, "sawtooth");
+      lcd.classList.remove("flash");
+      void lcd.offsetWidth;
+      lcd.classList.add("flash");
+      render();
+      if (state.miss >= MAX_MISS) lose();
+    }
+  }
+
+  function win() {
+    state.over = true;
+    elTitle.textContent = "完成";
+    say("答案是 " + state.word);
+    softLabels("再玩", "完成", "新局");
+    [880, 1170].forEach(function (f, i) {
+      setTimeout(function () { beep(f, .1); }, i * 105);
+    });
+  }
+
+  function lose() {
+    state.over = true;
+    elTitle.textContent = "結束";
+    state.word.split("").forEach(function (ch) { state.found[ch] = true; });
+    lastHit = "";
+    render();
+    say("答案是 " + state.word + "　按任意鍵再來");
+    softLabels("再玩", "結束", "新局");
+    [392, 262].forEach(function (f, i) {
+      setTimeout(function () { beep(f, .16, "triangle"); }, i * 145);
+    });
+  }
+
+  function useHint() {
+    if (booting) return;
+    if (!state || state.over) { newGame(); return; }
+    if (state.hintLeft <= 0) { say("提示已用完"); beep(190, .11, "sawtooth"); return; }
+    var rest = state.word.split("").filter(function (ch) { return !state.found[ch]; });
+    if (!rest.length) return;
+    var ch = rest[Math.floor(Math.random() * rest.length)];
+    state.hintLeft--;
+    state.used[ch] = true;
+    state.found[ch] = true;
+    lastHit = ch;
+    say("提示　送出一個 " + ch);
+    beep(1320, .09, "sine");
+    render();
+    if (state.word.split("").every(function (x) { return state.found[x]; })) win();
+  }
+
+  /* ---------- controls ---------- */
+  $("btn-ok").addEventListener("click", function () {
+    if (booting) return;
+    if (!state || state.over) { newGame(); return; }
+    say("直接按字母鍵猜字", true);
+    beep(560, .05);
+  });
+  $("btn-hint").addEventListener("click", function () { useHint(); });
+  $("btn-new").addEventListener("click", function () { newGame(); });
+  $("btn-back").addEventListener("click", function () {
+    say("錯 " + MAX_MISS + " 次結束　提示一局一次");
+    beep(700, .05);
+  });
+  $("btn-sound").addEventListener("click", function () {
+    muted = !muted;
+    $("btn-sound").textContent = muted ? "聲音" : "靜音";
+    say(muted ? "聲音已關閉" : "聲音已開啟");
+    beep(900, .06);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (/^[a-zA-Z]$/.test(k)) {
+      e.preventDefault();
+      press(k.toUpperCase());
+      return;
+    }
+    if (k === "?" || k === "/") { e.preventDefault(); useHint(); return; }
+    if (k === "Enter") {
+      if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+      e.preventDefault();
+      newGame();
+    }
+  });
+
+  newGame();
+})();
+</script>
+
+</body>
+</html>
